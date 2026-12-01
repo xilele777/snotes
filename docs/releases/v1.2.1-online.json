@@ -1,0 +1,193 @@
+{
+  "origin": "https://note.alover.me",
+  "at": "2026-12-01T11:20:03.021Z",
+  "app_version": "1.2.1",
+  "checks": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "57b4bc4bdbebde790176078245aa939797ec5f875d783968a09273f48c57fdc7",
+      "hash_equal": true,
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "/sw.js",
+      "status": 200,
+      "sha256": "b4f8f781ad6d17ec5bb10943ecac5b1a3f6560abd17844337ac749684488ec3d",
+      "hash_equal": true,
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200,
+      "sha256": "308debdb451c3b251fa991cc15a6e846ea0bcaac3a3ea13aa5378cda3a8177b7",
+      "hash_equal": true,
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "/snotes.svg",
+      "status": 200,
+      "sha256": "6d2b1de9211a3b7bfd336a419edc1f9e9d9b9d73eb62a24e80f7b2f9e96fd546",
+      "hash_equal": true,
+      "cache_control": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/favicon-32.png",
+      "status": 200,
+      "sha256": "3739d90f2bbe60555b8767de8a1aa3ffaf134b3f09d2710e229825c116f72f66",
+      "hash_equal": true,
+      "cache_control": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/apple-touch-icon.png",
+      "status": 200,
+      "sha256": "117a1bfe7832f5c29abeb47ba377acddc12e014b8a25dbb6ca434973ff946987",
+      "hash_equal": true,
+      "cache_control": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/snotes-192.png",
+      "status": 200,
+      "sha256": "372f541221f0a42118c6c80f70495333d51d991bd376207b737feca493737c8d",
+      "hash_equal": true,
+      "cache_control": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/snotes-512.png",
+      "status": 200,
+      "sha256": "1c3a0aeb7191f6b49f4dcecdbcc1fa69362db8ab6785e74d58424f90bde99e0e",
+      "hash_equal": true,
+      "cache_control": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/snotes-maskable-512.png",
+      "status": 200,
+      "sha256": "40bae606cdd47d006d10c1c7e96a2aacb135315c7b21cd0032af4e234dee9555",
+      "hash_equal": true,
+      "cache_control": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/assets/KnowledgeBaseHome-C7HbKhMD.css",
+      "status": 200,
+      "sha256": "a2c24334f10a731564a6dce741266e34d51363330e8e3645df67a42a2ec4a1f9",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/KnowledgeBaseHome-aj8T3UY-.js",
+      "status": 200,
+      "sha256": "dca5ed6b5a357336dff2d847c7cb543cc968f5787e945b259ff72a9ce0c4afe6",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/KnowledgeBaseWorkspace-D5OckPer.css",
+      "status": 200,
+      "sha256": "1d7a9dc8dab51309440ec9ea970b61b4a038a9fc1910feca89c51978fe22ce64",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/KnowledgeBaseWorkspace-DiYtA_Km.js",
+      "status": 200,
+      "sha256": "0e8281883396dd6eda89ef052e927d5b44e51cfcde95da297223e1fab49109d8",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/MetricsView-D7R-w1uP.js",
+      "status": 200,
+      "sha256": "e76a0881043f9b8dcc4ae67f9893a6e0a1d936d0b6b129c2cf4ffbc67aa5da92",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/StatsView-C66Cl50q.js",
+      "status": 200,
+      "sha256": "f4748346755d97ac9c37983b741753daabc1a4becc627a7d8a1f491ba74ad998",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/VditorEditor-CKhuBGl2.js",
+      "status": 200,
+      "sha256": "adc7e70569c192b5bd919c1806f877d10161041d6744627778c73b4d7c616b2c",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/VditorEditor-agCc36-B.css",
+      "status": 200,
+      "sha256": "d7e05997da5b871d62230987df843a2a79f6282b26f10e9014da5e51ad58883d",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/browser-RwCGrwT9.js",
+      "status": 200,
+      "sha256": "eb39b66adf97f28ed0c6b71ddea8e785d118791f5f3c24440a7238a6d72aea94",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/client-oDvbaP-P.js",
+      "status": 200,
+      "sha256": "fbbad521e682faa1d5571996e89e37735eefb76891d1aef76e9735ef9bb5236d",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/index-DfJDbEdW.css",
+      "status": 200,
+      "sha256": "ce2a2a9bb8490336101125b4cbd2bd328f806942fd4e2b578b529b023be2358b",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/index-_qHXgrkD.js",
+      "status": 200,
+      "sha256": "5489eb799364faa7cda0984f43a4ed10180251812c31447f4c57f68955d3e386",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable",
+      "contains_app_version": "1.2.1"
+    },
+    {
+      "path": "/assets/insights-DFimo0bF.css",
+      "status": 200,
+      "sha256": "e585802080bdfa806e0abcff98230a81dcdf02a511d13051469105f677b19d89",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/runtime-dom.esm-bundler--bIKoCKI.js",
+      "status": 200,
+      "sha256": "94b95a9435c2e67229acd302d7277cddb47c796e7f9e043873de9d4311a5675d",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/vditor-assets-ZPOZEO-_.js",
+      "status": 200,
+      "sha256": "0f00d6ce49de0b092df7d634d9476a81a20aed7311a7b2cb1201b0fe07de3535",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/assets/workbox-window.prod.es5-Bd17z0YL.js",
+      "status": 200,
+      "sha256": "17bcc17d60dc78f927834b880c39649b03af46fd1f5cdbb8c42c5ae2b515dce9",
+      "hash_equal": true,
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/api/sync/instance",
+      "method": "GET",
+      "status": 401
+    }
+  ]
+}
