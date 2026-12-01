@@ -257,8 +257,8 @@ async function copy(value: string) {
 .agent-form { display: grid; gap: 18px; margin-top: 20px; }
 .agent-submit-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
 .agent-field { display: grid; gap: 8px; font-size: 13px; }
-.agent-field input, .agent-secret textarea { width: 100%; box-sizing: border-box; min-height: 40px; padding: 9px 12px; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-surface); color: var(--text-primary); font: inherit; }
-.agent-expiry-trigger { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 180px; max-width: 100%; min-height: 40px; padding: 9px 12px; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-surface); color: var(--text-primary); font-size: 13px; text-align: left; }
+.agent-field input, .agent-secret textarea { width: 100%; box-sizing: border-box; min-height: var(--control-size); padding: 9px 12px; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-surface); color: var(--text-primary); font: inherit; }
+.agent-expiry-trigger { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 180px; max-width: 100%; min-height: var(--control-size); padding: 9px 12px; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-surface); color: var(--text-primary); font-size: 13px; text-align: left; }
 .agent-expiry-trigger:hover:not(:disabled), .agent-expiry-trigger[aria-expanded='true'] { border-color: var(--border-input); background: var(--bg-hover); }
 .agent-expiry-trigger:disabled { opacity: .5; cursor: default; }
 .agent-expiry-chevron { color: var(--text-tertiary); transform: rotate(90deg); }
@@ -272,9 +272,10 @@ legend { padding: 0; margin-bottom: 10px; font-size: 13px; }
 .agent-option input { flex: none; margin: 0; accent-color: var(--accent); }
 .agent-permissions { position: relative; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .agent-permission-option { display: flex; align-items: center; gap: 2px; }
-.agent-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: fit-content; min-height: 36px; padding: 7px 12px; border: 1px solid var(--border-default); border-radius: 7px; background: var(--bg-surface); color: var(--text-primary); font-size: 13px; white-space: nowrap; }
+.agent-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: fit-content; min-height: var(--control-size); padding: 7px 12px; border: 1px solid var(--border-default); border-radius: 7px; background: var(--bg-surface); color: var(--text-primary); font-size: 13px; white-space: nowrap; }
 .agent-button:hover:not(:disabled) { background: var(--bg-hover); }
-.agent-button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.agent-button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 550; }
+.agent-button.primary:hover:not(:disabled) { background: var(--accent-press); border-color: var(--accent-press); }
 .agent-button:disabled { opacity: .5; cursor: default; }
 .agent-refresh { flex: none; width: 90px; }
 .agent-refresh .is-loading { animation: agent-refresh 1s linear infinite; }
@@ -298,7 +299,7 @@ pre { margin: 12px 0; padding: 16px; border-radius: 8px; background: var(--bg-ap
 .agent-token-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
 .agent-token-title strong, .agent-activity strong { font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
 .agent-badge { flex: none; color: var(--text-tertiary); font-size: 12px; }
-.agent-revoke { flex: none; min-height: 30px; padding: 4px 8px; margin-right: -8px; border: 0; border-radius: 4px; background: transparent; color: var(--text-secondary); font-size: 12px; }
+.agent-revoke { flex: none; min-height: var(--control-compact-size); padding: 4px 10px; margin-right: -8px; border: 0; border-radius: 4px; background: transparent; color: var(--text-secondary); font-size: 12px; }
 .agent-revoke:hover:not(:disabled) { color: var(--danger); background: var(--bg-hover); }
 .agent-revoke:disabled { opacity: .5; cursor: default; }
 .agent-token-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
