@@ -479,4 +479,43 @@ async function save(info: KnowledgeBaseMeta) {
   margin-top: 10px;
   font-size: 14px;
 }
+@media (max-width: 720px) {
+  .embedded .kb-home-card {
+    padding: 16px;
+  }
+  .embedded .kb-home-hero {
+    gap: 12px;
+  }
+  .embedded .kb-home-icon {
+    width: 40px;
+    height: 48px;
+    font-size: 22px;
+  }
+  .embedded .kb-home-heading h1 {
+    font-size: 19px;
+  }
+  .embedded .kb-home-stats {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .embedded .kb-home-stats b {
+    font-size: 15px;
+  }
+  .embedded .kb-home-intro {
+    margin-top: 14px;
+  }
+  .embedded .kb-home-intro h2 {
+    font-size: 14px;
+  }
+  .embedded .kb-home-intro p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
 </style>
