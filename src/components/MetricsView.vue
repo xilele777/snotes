@@ -4,6 +4,8 @@ import { computed, onMounted, ref } from 'vue'
 import type { MetricsData, MetricsTrendPoint, QuotaItem, QuotaStatus } from '../../shared/types'
 import { apiMetrics } from '../api/client'
 import type { MetricsErrorResponse, MetricsResponse } from '../api/client'
+import { openDrawer } from '../navigation'
+import AppIcon from './AppIcon.vue'
 
 type Status = 'loading' | 'error' | 'ready'
 
@@ -163,6 +165,9 @@ const charts = computed<TrendChart[]>(() => {
 <template>
   <div class="metrics-view usage-view">
     <div class="metrics-topbar">
+      <button type="button" class="drawer-btn" title="打开侧栏" aria-label="打开侧栏" @click="openDrawer()">
+        <AppIcon name="menu" />
+      </button>
       <div class="metrics-title">
         <span class="header-title">用量监控</span>
         <span v-if="status === 'ready'" class="metrics-sub">Cloudflare 免费额度 · UTC 自然月</span>

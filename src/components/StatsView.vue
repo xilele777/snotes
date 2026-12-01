@@ -105,6 +105,7 @@ const dailySeries = computed(() => {
   const ceiling = Math.ceil(max / 2) * 2
   const slot = (chartWidth.value - 60) / Math.max(1, buckets.length)
   const y = (value: number) => 182 - (value / ceiling) * 150
+  const step = Math.max(1, Math.ceil(buckets.length / 4))
   return {
     ticks: [0, ceiling / 2, ceiling].map((value) => ({ value, y: y(value) })),
     days: buckets.map((bucket, index) => ({
@@ -114,7 +115,7 @@ const dailySeries = computed(() => {
       slot,
       createdY: y(bucket.created),
       updatedY: y(bucket.updated),
-      showLabel: index === 0 || index === buckets.length - 1 || index % Math.ceil(buckets.length / 4) === 0,
+      showLabel: index === 0 || index === buckets.length - 1 || (index % step === 0 && buckets.length - 1 - index >= Math.ceil(step * 0.75)),
     })),
   }
 })
