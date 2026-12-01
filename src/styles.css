@@ -23,6 +23,7 @@
   --focus-ring: #dce4ff;
   --success: #5c8472;
   --danger: #ca5353;
+  --on-danger: #ffffff;
   --danger-bg: #fff3f3;
   --mask: rgb(20 22 28 / 28%);
   --danger-press: #b94d43;
@@ -64,6 +65,7 @@
   --focus-ring: #3c4b82;
   --success: #82b09a;
   --danger: #e37c7c;
+  --on-danger: #1f0b0b;
   --danger-press: #c96262;
   --danger-bg: #3a2727;
   --mask: rgb(0 0 0 / 56%);
@@ -152,7 +154,7 @@ kbd { font-family: inherit; font-size: 10px; line-height: 20px; white-space: now
 .sync-idle.is-syncing { color: var(--accent); }
 .sync-spinner { animation: sync-spin 1s linear infinite; }
 @keyframes sync-spin { to { transform: rotate(360deg); } }
-.failed-badge { position: absolute; top: -2px; left: 17px; min-width: 13px; height: 13px; line-height: 13px; padding: 0 3px; border-radius: 8px; background: var(--danger); color: white; font-size: 9px; }
+.failed-badge { position: absolute; top: -2px; left: 17px; min-width: 13px; height: 13px; line-height: 13px; padding: 0 3px; border-radius: 8px; background: var(--danger); color: var(--on-danger); font-size: 9px; font-weight: 600; }
 
 /* Compact rows keep titles, excerpts and metadata aligned. */
 .list-view { display: flex; flex-direction: column; height: 100%; }
@@ -196,16 +198,18 @@ kbd { font-family: inherit; font-size: 10px; line-height: 20px; white-space: now
 /* 「不上首页」标记：放在分组名之前，避免和悬停时出现的删除按钮抢位置 */
 .note-hidden { display: inline-flex; color: var(--text-disabled); }
 .note-item .thumb { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 44px; height: 44px; border: 1px solid var(--border-light); border-radius: 4px; object-fit: cover; }
+.note-item:not(.trash-item) .thumb { margin-right: 34px; }
 .note-title .hit, .note-summary .hit { color: var(--accent-press); background: var(--focus-ring); border-radius: 2px; }
 .note-item .delete { position: absolute; display: flex; align-items: center; justify-content: center; bottom: 7px; right: 8px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 4px; color: var(--text-secondary); background: var(--bg-surface); opacity: 0; pointer-events: none; }
 .note-item .delete-label { display: none; }
 .note-item:hover .delete, .note-item:focus-within .delete { opacity: 1; pointer-events: auto; }
 @media (min-width: 721px) { .note-item .delete { display: none; } }
-.note-more { position: absolute; right: 8px; top: 7px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 5px; color: var(--text-secondary); background: var(--bg-surface); opacity: 0; }
+.note-more { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 5px; color: var(--text-secondary); background: var(--bg-surface); opacity: 0; }
 .note-item:hover .note-more, .note-item:focus-within .note-more, .note-more[aria-expanded="true"] { opacity: 1; }
 .note-more:hover { color: var(--accent); background: var(--accent-soft); }
-.note-title { padding-right: 24px; }
-@media (pointer: coarse) { .note-more { opacity: 1; } }
+.note-title { padding-right: 30px; }
+@media (pointer: coarse) { .note-more { opacity: 1; width: var(--touch-target); height: var(--touch-target); right: 6px; } .note-item:not(.trash-item) .note-select { padding-right: 54px; } .note-item:not(.trash-item) .thumb { margin-right: 0; } .note-title { padding-right: 0; } }
+.note-item.swiped .note-more { opacity: 0; pointer-events: none; }
 .note-item .delete:hover { color: var(--danger); background: var(--danger-bg); }
 
 /* Editor */
@@ -291,7 +295,7 @@ textarea.dialog-input { height: auto; min-height: 112px; padding: 10px 12px; lin
 .table-dialog { width: min(360px, 92vw); }
 .table-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .confirm-message { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.8; }
-.confirm-dialog .dialog-btn.ok { background: var(--danger); color: white; border-color: var(--danger); }
+.confirm-dialog .dialog-btn.ok { background: var(--danger); color: var(--on-danger); border-color: var(--danger); font-weight: 550; }
 .confirm-dialog .dialog-btn.ok:hover { background: var(--danger-press); }
 .info-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 16px; }
 .info-list li { display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: baseline; }
@@ -307,10 +311,11 @@ textarea.dialog-input { height: auto; min-height: 112px; padding: 10px 12px; lin
 .history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow-y: auto; overscroll-behavior: contain; }
 .history-item { border-radius: 6px; }
 .history-item.open { background: var(--bg-app); }
-.history-row { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 6px; font-size: 12px; }
+.history-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 36px; padding: 4px 6px; font-size: 12px; }
 .history-time { color: var(--text-primary); font-weight: 500; }
 .history-words { color: var(--text-tertiary); margin-right: auto; }
-.history-btn { min-height: 26px; padding: 0 8px; border: 0; border-radius: 5px; background: transparent; color: var(--text-secondary); font-size: 12px; }
+.history-btn { min-height: 28px; padding: 0 8px; border: 0; border-radius: 5px; background: transparent; color: var(--text-secondary); font-size: 12px; }
+@media (max-width: 720px), (pointer: coarse) { .history-btn { min-height: var(--control-compact-size); padding: 0 10px; } }
 .history-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
 .history-btn.restore { color: var(--accent); }
 .history-btn.restore:hover { background: var(--accent-soft); }
@@ -332,16 +337,17 @@ textarea.dialog-input { height: auto; min-height: 112px; padding: 10px 12px; lin
 
 
 /* Read-only notes */
-.trash-notice { font-size: 11px; color: var(--text-secondary); }
+.trash-notice { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--text-secondary); }
 .trash-days-left { font-size: 10px; color: var(--text-tertiary); white-space: nowrap; }
 .trash-op { min-height: var(--control-size); padding: 4px 12px; margin-left: 4px; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--bg-surface); font-size: 12px; white-space: nowrap; }
 .trash-op.recover { color: var(--accent); border-color: var(--focus-ring); background: var(--accent-soft); }
 .trash-op.purge:hover { color: var(--danger); border-color: var(--danger); }
-.clean-all { margin-left: auto; padding: 4px 11px; border: 1px solid var(--border-default); border-radius: 7px; background: transparent; color: var(--text-secondary); font-size: 11px; flex: none; }
+.clean-all { margin-left: auto; min-height: var(--control-compact-size); padding: 4px 11px; border: 1px solid var(--border-default); border-radius: 7px; background: transparent; color: var(--text-secondary); font-size: 12px; flex: none; }
 .clean-all:hover { color: var(--danger); border-color: var(--danger); }
-.trash-acts { position: absolute; right: 10px; bottom: 8px; display: flex; gap: 5px; opacity: 0; pointer-events: none; }
+.note-item.trash-item { height: auto; min-height: 96px; }
+.trash-acts { position: absolute; right: 10px; bottom: 8px; display: flex; gap: 6px; opacity: 0; pointer-events: none; padding: 2px; border-radius: 6px; background: var(--bg-surface); box-shadow: 0 2px 8px rgb(0 0 0 / 8%); }
 .trash-item:hover .trash-acts, .trash-item:focus-within .trash-acts { opacity: 1; pointer-events: auto; }
-.trash-acts button { padding: 3px 7px; border: 1px solid var(--border-default); border-radius: 5px; background: var(--bg-surface); font-size: 10px; }
+.trash-acts button { min-height: 26px; padding: 3px 9px; border: 1px solid var(--border-default); border-radius: 5px; background: var(--bg-surface); font-size: 11px; }
 .trash-acts .recover:hover { color: var(--accent); }
 .trash-acts .purge:hover { color: var(--danger); }
 
@@ -442,7 +448,10 @@ textarea.dialog-input { height: auto; min-height: 112px; padding: 10px 12px; lin
   .note-search kbd { display: none; }
   .list-caption { padding: 0 22px 8px; }
   .note-item { height: 104px; }
+  .note-item.trash-item { height: auto; min-height: 104px; }
   .note-select { padding: 14px; }
+  .note-item:not(.trash-item) .note-select { padding-right: 54px; }
+  .note-item:not(.trash-item) .thumb { margin-right: 0; }
   .note-title { font-size: 15px; height: 22px; line-height: 22px; }
   .note-summary { font-size: 13px; margin-top: 5px; }
   .note-meta { margin-top: 8px; }
@@ -457,8 +466,8 @@ textarea.dialog-input { height: auto; min-height: 112px; padding: 10px 12px; lin
   .editor-loading { padding: 28px 22px; }
   .trash-notice { font-size: 10px; }
   .trash-op { font-size: 11px; padding: 4px 8px; }
-  .native-dialog { max-width: calc(100vw - 40px); max-height: calc(100dvh - 40px); }
-  .dialog { padding: 24px; }
+  .native-dialog { max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); }
+  .dialog { padding: 20px; }
   /* 分页改为头部下方的横向标签条，四个标签在 320px 内放得下 */
   .settings-body { flex-direction: column; }
   .settings-pane { padding: 18px 16px 24px; }
@@ -471,14 +480,21 @@ textarea.dialog-input { height: auto; min-height: 112px; padding: 10px 12px; lin
   .groups .group-menu-btn { opacity: 1; }
   /* 触屏上的菜单条目按 44px 触控目标来 */
   .action-menu .menu-item { min-height: 44px; }
-  .note-item .delete { top: 0; bottom: 0; right: 0; width: 64px; height: 100%; border: 0; border-radius: 0 5px 5px 0; background: var(--danger); color: white; transform: translateX(64px); opacity: 1; visibility: hidden; transition: transform 150ms; }
+  .note-item .delete { top: 0; bottom: 0; right: 0; width: 64px; height: 100%; border: 0; border-radius: 0 5px 5px 0; background: var(--danger); color: var(--on-danger); font-weight: 550; transform: translateX(64px); opacity: 1; visibility: hidden; transition: transform 150ms; }
   .note-item .delete-icon { display: none; }
   .note-item .delete-label { display: block; font-size: 12px; }
   .note-item.swiped .delete { transform: translateX(0); visibility: visible; pointer-events: auto; }
   .note-item.swiped .note-select { transform: translateX(-64px); }
   .note-item:hover .note-group-label { padding-right: 0; }
-  .trash-acts { opacity: 1; pointer-events: auto; }
+  .note-item.trash-item .note-select { height: auto; padding-bottom: 8px; }
+  .trash-acts { position: static; justify-content: flex-end; padding: 0 14px 10px; background: transparent; box-shadow: none; opacity: 1; pointer-events: auto; }
+  .trash-acts button { min-height: 36px; padding: 4px 12px; font-size: 12px; }
   .note-item .note-select { transition: transform 150ms; }
+}
+@media (max-width: 720px) and (hover: hover) {
+  .note-item.trash-item .note-select { height: auto; padding-bottom: 8px; }
+  .trash-acts { position: static; justify-content: flex-end; padding: 0 14px 10px; background: transparent; box-shadow: none; opacity: 1; pointer-events: auto; }
+  .trash-acts button { min-height: 36px; padding: 4px 12px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

@@ -28,6 +28,7 @@
 [data-line-spacing='relaxed'] { --editor-line-height: 2.15; }
 [data-note-preview='hidden'] .note-summary { display: none; }
 [data-note-density='compact'] .note-item { height: 84px; }
+[data-note-density='compact'] .note-item.trash-item { height: auto; min-height: 84px; }
 [data-note-density='compact'] .note-select { padding: 8px 12px; }
 [data-note-density='compact'] .note-title { height: 22px; line-height: 22px; }
 [data-note-density='compact'] .note-summary { height: 18px; line-height: 18px; font-size: var(--font-caption); margin-top: 2px; }

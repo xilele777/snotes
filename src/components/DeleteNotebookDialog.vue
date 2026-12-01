@@ -32,6 +32,6 @@ function confirm() { if (matches.value && !props.busy) emit('confirm') }
 .dialog-field { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; font-size: 13px; }
 .dialog-field strong { overflow-wrap: anywhere; font-weight: 600; }
 .delete-error { color: var(--danger); }
-.dialog-btn.danger { background: var(--danger); color: white; border-color: transparent; }
+.dialog-btn.danger { background: var(--danger); color: var(--on-danger); border-color: transparent; font-weight: 550; }
 .dialog-btn:disabled { opacity: .45; cursor: not-allowed; }
 </style>
