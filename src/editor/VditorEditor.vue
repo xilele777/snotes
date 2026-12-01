@@ -717,6 +717,9 @@ async function initialize() {
       applyTheme()
       applyEditable()
       rememberMode()
+      root.value?.querySelectorAll<HTMLElement>('.vditor-toolbar .vditor-tooltipped[aria-label]').forEach(button => {
+        if (!button.title) button.title = button.getAttribute('aria-label') ?? ''
+      })
       emit('ready')
       if (!props.modelValue.trim()) void nextTick(() => {
         // The user may have opened a menu while editor assets were loading.
