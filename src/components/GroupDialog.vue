@@ -25,8 +25,7 @@ function submit(event?: Event) {
   <Teleport to="body">
     <NativeDialog :open="open" :aria-label="title" @close="emit('close')">
       <div class="dialog">
-        <p class="dialog-title">{{ title }}</p>
-        <p class="empty-hint">分组用于按主题归类笔记；需要章节目录时，可以使用笔记本。</p>
+        <h3 class="dialog-title">{{ title }}</h3>
 
         <input
           v-model="value"

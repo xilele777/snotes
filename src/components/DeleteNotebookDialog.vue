@@ -15,11 +15,19 @@ function confirm() { if (matches.value && !props.busy) emit('confirm') }
     <NativeDialog :open="open" aria-labelledby="delete-notebook-title" aria-describedby="delete-notebook-warning" :dismissible="!busy" @close="cancel">
       <div class="dialog delete-notebook-dialog" :aria-busy="busy">
         <h3 id="delete-notebook-title" class="dialog-title">永久删除笔记本</h3>
-        <p id="delete-notebook-warning">「{{ name }}」及其中的 {{ count }} 篇笔记将从所有设备永久删除，不进入回收站，无法撤销。</p>
-        <p class="delete-shared-warning">这 {{ count }} 篇笔记会连同正文一起删除；历史数据中同时加入其它笔记本的笔记，也会从那些笔记本中消失。删除需要联网。</p>
-        <label class="dialog-field">输入完整笔记本名称以确认<strong>{{ name }}</strong><input v-model="input" autofocus class="dialog-input" aria-label="确认笔记本名称" autocomplete="off" :disabled="busy" @keydown.enter.prevent="!$event.isComposing && confirm()" /></label>
+        <div id="delete-notebook-warning">
+          <p class="delete-lead">「{{ name }}」及其中 <strong>{{ count }} 篇笔记</strong>将从所有设备永久删除，不进入回收站，无法撤销。</p>
+          <p class="delete-shared-warning">正文与历史跨本引用均会同步清除，删除需保持联网。</p>
+        </div>
+        <label class="dialog-field">
+          <span class="delete-confirm-label">请输入笔记本名称 <strong>{{ name }}</strong> 以确认</span>
+          <input v-model="input" autofocus class="dialog-input" aria-label="确认笔记本名称" autocomplete="off" :disabled="busy" @keydown.enter.prevent="!$event.isComposing && confirm()" />
+        </label>
         <p v-if="error" class="delete-error" role="alert">{{ error }}</p>
-        <div class="dialog-footer"><button class="dialog-btn cancel" :disabled="busy" @click="cancel">取消</button><button class="dialog-btn danger" :disabled="!matches || busy" @click="confirm">{{ busy ? '正在删除…' : '永久删除' }}</button></div>
+        <div class="dialog-footer">
+          <button class="dialog-btn cancel" :disabled="busy" @click="cancel">取消</button>
+          <button class="dialog-btn danger" :disabled="!matches || busy" @click="confirm">{{ busy ? '正在删除…' : '永久删除' }}</button>
+        </div>
       </div>
     </NativeDialog>
   </Teleport>
@@ -27,11 +35,13 @@ function confirm() { if (matches.value && !props.busy) emit('confirm') }
 
 <style scoped>
 .delete-notebook-dialog { width: min(440px, calc(100vw - 32px)); }
-.delete-notebook-dialog p { font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
-.delete-shared-warning { color: var(--text-secondary); }
-.dialog-field { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; font-size: 13px; }
-.dialog-field strong { overflow-wrap: anywhere; font-weight: 600; }
-.delete-error { color: var(--danger); }
+.delete-lead { margin: 0 0 8px; font-size: 13px; line-height: 1.7; color: var(--text-primary); }
+.delete-shared-warning { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--text-tertiary); }
+.dialog-field { display: flex; flex-direction: column; gap: 7px; margin-top: 16px; font-size: 13px; }
+.delete-confirm-label { color: var(--text-secondary); line-height: 1.6; overflow-wrap: anywhere; }
+.delete-confirm-label strong { color: var(--text-primary); }
+.delete-error { margin: 10px 0 0; font-size: 12.5px; color: var(--danger); }
 .dialog-btn.danger { background: var(--danger); color: var(--on-danger); border-color: transparent; font-weight: 550; }
+.dialog-btn.danger:hover:not(:disabled) { background: var(--danger-press); }
 .dialog-btn:disabled { opacity: .45; cursor: not-allowed; }
 </style>

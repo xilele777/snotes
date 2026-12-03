@@ -35,7 +35,11 @@ async function loadHistory() {
 }
 watch(() => [props.open, props.note?.id, props.note?.update_time] as const, loadHistory, { immediate: true })
 
-const words = (body: string) => countWords(body).words
+const words = (body: string) => countWords(body).words.toLocaleString('zh-CN')
+const extraTime = (time: number) => {
+  const full = fmtFull(time)
+  return fmtRelative(time) === full ? '' : full
+}
 function togglePreview(key: string) {
   previewId.value = previewId.value === key ? null : key
 }
@@ -54,11 +58,17 @@ const sourceLabel = (entry: MergedHistoryEntry) => entry.sources.map((s) => (s =
           <ul v-else class="history-list">
             <li v-for="entry in history" :key="entry.key" class="history-item" :class="{ open: previewId === entry.key }" :data-sources="entry.sources.join(' ')">
               <div class="history-row">
-                <span class="history-time" :title="fmtFull(entry.time)">{{ fmtRelative(entry.time) }}</span>
-                <span class="history-source">{{ sourceLabel(entry) }}</span>
-                <span class="history-words">{{ words(entry.body) }} 字</span>
-                <button class="history-btn" type="button" :aria-expanded="previewId === entry.key" @click="togglePreview(entry.key)">{{ previewId === entry.key ? '收起' : '预览' }}</button>
-                <button v-if="!readonly" class="history-btn restore" type="button" data-op="restore" @click="emit('restore', entry.body)">恢复</button>
+                <div class="history-meta">
+                  <div class="history-meta-top">
+                    <span class="history-time" :title="fmtFull(entry.time)">{{ fmtRelative(entry.time) }}</span>
+                    <span class="history-source">{{ sourceLabel(entry) }}</span>
+                  </div>
+                  <span class="history-words">{{ words(entry.body) }} 字<template v-if="extraTime(entry.time)"> · {{ extraTime(entry.time) }}</template></span>
+                </div>
+                <div class="history-actions">
+                  <button class="history-btn" type="button" :aria-expanded="previewId === entry.key" @click="togglePreview(entry.key)">{{ previewId === entry.key ? '收起' : '预览' }}</button>
+                  <button v-if="!readonly" class="history-btn restore" type="button" data-op="restore" @click="emit('restore', entry.body)">恢复</button>
+                </div>
               </div>
               <pre v-if="previewId === entry.key" class="history-preview">{{ entry.body }}</pre>
             </li>
