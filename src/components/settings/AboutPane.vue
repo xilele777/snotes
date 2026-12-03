@@ -91,40 +91,40 @@ function runLogout() {
 </template>
 
 <style scoped>
-.about-identity { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 8px 0 24px; text-align: center; }
-.about-identity img { flex: none; width: 64px; height: 64px; }
-.about-identity h2 { display: flex; justify-content: center; margin: 0 0 12px; font-size: 28px; font-weight: 650; letter-spacing: -.5px; line-height: 1.2; }
+.about-identity { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0 28px; text-align: center; }
+.about-identity img { flex: none; width: 60px; height: 60px; }
+.about-identity h2 { display: flex; justify-content: center; margin: 0 0 10px; font-size: 26px; font-weight: 650; letter-spacing: -.5px; line-height: 1.2; }
 .about-status { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 0; font-size: 13px; color: var(--text-secondary); }
-.about-version { padding: 3px 9px; border-radius: 5px; background: var(--bg-app); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.about-version { padding: 2px 8px; border-radius: 5px; background: var(--bg-app); color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .has-update { color: var(--accent); }
-.about-section { padding: 24px 0; }
-.about-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-.about-page h3 { margin: 0; font-size: 16px; font-weight: 600; }
-.about-release-link { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 13px; text-decoration: none; white-space: nowrap; }
-.about-release-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.about-details { display: flex; flex-direction: column; margin: 0; padding: 4px 20px; border-radius: 10px; background: var(--bg-app); font-size: 14px; }
-.about-details > div { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 14px 0; }
+.about-section { margin: 0; padding: 24px 0; border-top: 1px solid var(--border-light); }
+.about-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.about-page h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.about-release-link { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 8px; border-radius: var(--radius-control); background: transparent; color: var(--accent); font-size: 12.5px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.about-release-link:hover { background: var(--accent-soft); }
+.about-details { display: flex; flex-direction: column; margin: 0; padding: 2px 16px; border-radius: var(--radius-popover); background: var(--bg-list); border: 1px solid var(--border-light); font-size: 13.5px; }
+.about-details > div { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 12px 0; }
 .about-details > div + div { border-top: 1px solid var(--border-light); }
 .about-details dt { color: var(--text-secondary); }
-.about-details dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.about-details dd { margin: 0; text-align: right; font-weight: 550; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .about-description { margin: 8px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.8; }
-.about-command { margin-top: 20px; }
-.about-command h4 { margin: 0 0 8px; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
-.about-command code { display: block; padding: 10px 12px; background: var(--bg-app); font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+.about-command { margin-top: 18px; }
+.about-command h4 { margin: 0 0 8px; font-size: 13px; font-weight: 550; color: var(--text-secondary); }
+.about-command code { display: block; padding: 10px 12px; background: var(--bg-app); font-family: var(--font-mono); font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
 .about-command code:first-of-type { border-radius: 6px 6px 0 0; }
 .about-command code:last-of-type { border-radius: 0 0 6px 6px; }
 .about-command code:only-of-type { border-radius: 6px; }
 .about-command code + code { padding-top: 0; }
 .about-command p { margin: 8px 0 0; font-size: 12px; line-height: 1.8; color: var(--text-tertiary); }
-.about-session { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; margin-top: 8px; }
+.about-session { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0 4px; border-top: 1px solid var(--border-light); }
 .about-session h3 { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; }
-.about-session .logout-button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid var(--border-default); border-radius: 7px; background: var(--bg-surface); color: var(--text-secondary); font-size: 13px; }
-.about-session .logout-button:hover { color: var(--danger); border-color: currentColor; background: var(--bg-hover); }
+.about-session .logout-button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--border-default); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-secondary); font-size: 13px; font-weight: 500; }
+.about-session .logout-button:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-bg); }
 @media (max-width: 720px) {
-  .about-identity { padding: 4px 0 16px; gap: 14px; }
-  .about-identity img { width: 56px; height: 56px; }
-  .about-identity h2 { font-size: 26px; }
-  .about-details { padding-inline: 16px; }
+  .about-identity { padding: 4px 0 18px; gap: 12px; }
+  .about-identity img { width: 52px; height: 52px; }
+  .about-identity h2 { font-size: 24px; }
+  .about-details { padding-inline: 14px; }
   .about-section-heading { gap: 12px; }
 }
 </style>

@@ -190,35 +190,37 @@ async function onPicked(event: Event) {
       <button class="dialog-btn" @click="downloadMarkdown('未保存草稿', draft.body); discardDraft(draft.journalKey)">下载并移除草稿</button>
     </article>
   </section>
-  <h3 class="settings-section-title">备份与恢复</h3>
-  <p class="settings-description">将笔记导出为 ZIP 文件，保存在此设备。需要恢复时，选择之前导出的备份；也可导入 Markdown 文件。</p>
-  <div class="backup-actions">
-    <button class="dialog-btn ok" data-action="export" :disabled="busy" @click="runExport">
-      <AppIcon name="download" :size="15" />导出全部
-    </button>
-    <button class="dialog-btn cancel" data-action="import" :disabled="busy" @click="fileInput?.click()">
-      <AppIcon name="upload" :size="15" />导入备份
-    </button>
-    <input
-      ref="fileInput"
-      class="image-input"
-      type="file"
-      accept=".md,.markdown,.zip,text/markdown,application/zip"
-      multiple
-      tabindex="-1"
-      aria-hidden="true"
-      @change="onPicked"
-    />
-  </div>
-  <ul class="backup-summary">
-    <li>包含本机笔记、回收站、本地历史、分组、笔记本及引用图片。</li>
-    <li>建议联网并完成同步后导出。图片下载失败时会提示备份不完整。</li>
-    <li>导入会合并内容；相同笔记有不同正文时，导入版本保存在笔记历史中。</li>
-  </ul>
-  <details class="data-details"><summary>备份范围与导入限制</summary>
-    <p>仅在云端的历史需使用服务端实例备份。本地数据一次提交，失败不写入笔记。图片上传失败可能留下云端孤立对象，重试会复用已上传图片。</p>
-    <p>删除笔记不会擦除图片，持有效凭证和图片地址仍可读取。单篇正文上限 1 MiB，一次导入文件上限 100 MiB。</p>
-  </details>
+  <section class="settings-section data-section">
+    <h3 class="settings-section-title">备份与恢复</h3>
+    <p class="settings-description">将笔记导出为 ZIP 文件，保存在此设备。需要恢复时，选择之前导出的备份；也可导入 Markdown 文件。</p>
+    <div class="backup-actions">
+      <button class="dialog-btn ok" data-action="export" :disabled="busy" @click="runExport">
+        <AppIcon name="download" :size="15" />导出全部
+      </button>
+      <button class="dialog-btn cancel" data-action="import" :disabled="busy" @click="fileInput?.click()">
+        <AppIcon name="upload" :size="15" />导入备份
+      </button>
+      <input
+        ref="fileInput"
+        class="image-input"
+        type="file"
+        accept=".md,.markdown,.zip,text/markdown,application/zip"
+        multiple
+        tabindex="-1"
+        aria-hidden="true"
+        @change="onPicked"
+      />
+    </div>
+    <ul class="backup-summary">
+      <li>包含本机笔记、回收站、本地历史、分组、笔记本及引用图片。</li>
+      <li>建议联网并完成同步后导出。图片下载失败时会提示备份不完整。</li>
+      <li>导入会合并内容；相同笔记有不同正文时，导入版本保存在笔记历史中。</li>
+    </ul>
+    <details class="data-details"><summary>备份范围与导入限制</summary>
+      <p>仅在云端的历史需使用服务端实例备份。本地数据一次提交，失败不写入笔记。图片上传失败可能留下云端孤立对象，重试会复用已上传图片。</p>
+      <p>删除笔记不会擦除图片，持有效凭证和图片地址仍可读取。单篇正文上限 1 MiB，一次导入文件上限 100 MiB。</p>
+    </details>
+  </section>
 
   <p v-if="busy" class="backup-progress" role="status">
     {{ progress?.label ?? '正在处理…' }}
