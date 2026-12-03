@@ -188,7 +188,7 @@ async function save(info: KnowledgeBaseMeta) {
 <style scoped>
 .knowledge-base-home {
   overflow: auto;
-  background: var(--bg-list);
+  background: var(--bg-surface);
   container-type: inline-size;
 }
 .kb-home-content {
@@ -200,10 +200,10 @@ async function save(info: KnowledgeBaseMeta) {
   overflow-wrap: anywhere;
 }
 .kb-home-card {
-  padding: 38px clamp(24px, 4cqw, 44px) 32px;
+  padding: 36px clamp(24px, 4cqw, 44px) 32px;
   border: 0;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--bg-surface) 92%, var(--bg-list));
+  border-radius: var(--radius-card);
+  background: var(--bg-list);
 }
 .kb-home-hero {
   display: flex;
@@ -225,22 +225,22 @@ async function save(info: KnowledgeBaseMeta) {
   width: 54px;
   height: 64px;
   padding-left: 4px;
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border-light));
+  border: 1px solid var(--border-default);
   border-radius: 5px 9px 9px 5px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   font-size: 28px;
   line-height: 1;
   box-shadow:
-    2px 3px 0 var(--bg-surface),
-    3px 4px 0 var(--border-light);
+    2px 3px 0 var(--bg-list),
+    3px 4px 0 var(--border-default);
 }
 .kb-home-icon::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 5px;
   width: 1px;
-  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  background: var(--border-light);
 }
 .kb-home-heading {
   min-width: 0;
@@ -352,8 +352,14 @@ async function save(info: KnowledgeBaseMeta) {
   display: flex;
   align-items: center;
   gap: 20px;
-  min-height: 52px;
+  min-height: 50px;
+  padding-right: 10px;
+  border-radius: 8px;
   border-bottom: 1px dashed var(--border-light);
+  transition: background-color 140ms ease;
+}
+.kb-home-row:not(.is-folder):hover {
+  background: var(--bg-hover);
 }
 .kb-home-row:last-child {
   border-bottom: 0;
