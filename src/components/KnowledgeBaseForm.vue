@@ -21,13 +21,13 @@ function save() {
       <form class="dialog kb-form" @submit.prevent="save">
         <h3 class="dialog-title">{{ initial ? '编辑笔记本' : '新建笔记本' }}</h3>
         <div class="kb-form-row">
-          <label class="kb-form-icon">
-            <span>图标</span>
-            <input v-model="icon" class="dialog-input kb-icon-input" aria-label="笔记本图标" maxlength="32" />
-          </label>
           <label class="kb-form-name">
             <span>名称</span>
             <input v-model="name" autofocus class="dialog-input" aria-label="笔记本名称" placeholder="例如：产品设计、读书笔记" maxlength="100" required />
+          </label>
+          <label class="kb-form-icon">
+            <span>图标</span>
+            <input v-model="icon" class="dialog-input kb-icon-input" aria-label="笔记本图标" maxlength="32" />
           </label>
         </div>
         <label class="kb-form-field">

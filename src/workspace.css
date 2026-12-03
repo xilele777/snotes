@@ -30,7 +30,7 @@
 .sidebar-tool > .app-icon { width: 18px; height: 18px; }
 .sidebar-tool.active { color: var(--selected-text); background: var(--selected-bg); font-weight: 550; }
 .sidebar-tool.has-update::after { content: ''; width: 6px; height: 6px; margin-left: auto; flex: none; border-radius: 50%; background: var(--accent); }
-.sidebar-footer .user-area { margin-top: 8px; min-height: 46px; padding-left: 0; border-top: 1px solid var(--border-light); }
+.sidebar-footer .user-area { margin-top: 16px; min-height: 46px; padding-left: 0; border-top: 1px solid var(--border-light); }
 .sync-idle { gap: 10px; padding: 6px 12px; }
 .sync-idle > svg { width: 17px; height: 17px; flex: none; }
 .sync-label { font-size: var(--font-caption); }
