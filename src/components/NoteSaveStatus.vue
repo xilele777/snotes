@@ -43,6 +43,12 @@ const label = computed(() => {
   if (waiting.value) return ui.syncing ? '已保存到本机 · 正在同步' : '已保存到本机 · 等待同步'
   return '已保存并同步'
 })
+const tone = computed<'synced' | 'syncing' | 'offline' | 'error'>(() => {
+  if (saveFailed.value || failed.value || readError.value) return 'error'
+  if (!online.value) return 'offline'
+  if (props.pending || drafts.value.length || !loaded.value || waiting.value || ui.syncing) return 'syncing'
+  return 'synced'
+})
 function updateOnline() { online.value = navigator.onLine }
 window.addEventListener('online', updateOnline)
 window.addEventListener('offline', updateOnline)
@@ -61,6 +67,9 @@ async function act() {
 
 <template>
   <div class="note-save-status" role="status" aria-live="polite">
-    <button type="button" :class="{ failed: saveFailed || failed || readError }" :disabled="pending || (ui.syncing && !saveFailed && !readError)" :title="`${label}；点击${saveFailed ? '查看草稿' : readError ? '重试读取' : '重试同步'}`" @click="act">{{ label }}</button>
+    <button type="button" :class="{ failed: saveFailed || failed || readError }" :disabled="pending || (ui.syncing && !saveFailed && !readError)" :title="`${label}；点击${saveFailed ? '查看草稿' : readError ? '重试读取' : '重试同步'}`" @click="act">
+      <span class="save-status-dot" :data-tone="tone" aria-hidden="true" />
+      <span>{{ label }}</span>
+    </button>
   </div>
 </template>

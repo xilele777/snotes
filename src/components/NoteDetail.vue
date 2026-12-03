@@ -561,16 +561,18 @@ async function runShare() {
     </div>
 
     <div ref="editorBody" class="editor-body">
-      <div v-if="!notes.current && !readonly" class="editor-welcome">
-        <AppIcon name="note" :size="40" class="empty-art" />
-        <template v-if="ui.view === 'all' && !notes.stale && notes.notes.length === 0">
+      <div
+        v-if="!notes.current && !readonly && (((ui.view === 'home' || ui.view === 'all') && !notes.stale && notes.notes.length === 0 && !ui.query.trim()) || notes.visible.length > 0)"
+        class="editor-welcome"
+      >
+        <AppIcon name="note" :size="30" class="empty-art" />
+        <template v-if="(ui.view === 'home' || ui.view === 'all') && !notes.stale && notes.notes.length === 0 && !ui.query.trim()">
           <h1>写下你的第一条笔记</h1>
-          <p>先记录想法，再用分组归类，或用笔记本整理成章节。</p>
-          <button class="dialog-btn ok" @click="notes.create()">创建第一条笔记</button>
+          <p>随时记录想法，内容会自动保存。</p>
+          <button class="dialog-btn ok" @click="notes.create()">新建第一条笔记</button>
         </template>
         <template v-else>
           <h1>选择一条笔记</h1>
-          <p>从左侧打开笔记，或新建一条开始记录。</p>
         </template>
       </div>
       <!-- 正文按需加载：currentBody 还没取到（或远端正文尚未下载）时停在骨架 -->
@@ -598,6 +600,9 @@ async function runShare() {
     </div>
 
     <footer v-if="notes.current && !readonly" class="editor-status-bar" aria-label="当前笔记状态">
+      <button v-if="notes.currentBody !== null" type="button" class="status-word-count" title="查看详细字数统计" @click="showWordCount = true">
+        {{ wordCount.words.toLocaleString('zh-CN') }} 字
+      </button>
       <NoteSaveStatus v-if="notes.currentBody !== null" :note-id="notes.current.id" :pending="editorPending" />
     </footer>
 

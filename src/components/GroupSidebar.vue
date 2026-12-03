@@ -250,7 +250,7 @@ watch(() => ui.drawerOpen, (open) => { if (!open) menuGroup.value = null })
         <button
           type="button"
           class="sync-idle"
-          :class="{ 'has-failed': ui.failedCount > 0 || syncError, 'is-syncing': ui.syncing }"
+          :class="{ 'has-failed': ui.failedCount > 0 || syncError, 'is-syncing': ui.syncing, 'is-offline': !online }"
           :title="syncTitle"
           :aria-label="syncTitle"
           :aria-busy="ui.syncing"

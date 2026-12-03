@@ -17,7 +17,7 @@ defineEmits<{ action: [] }>()
 
 <template>
   <div class="empty-state">
-    <AppIcon :name="icon" :size="40" class="empty-art" />
+    <AppIcon :name="icon" :size="32" class="empty-art" />
 
     <p class="empty-title">{{ title }}</p>
     <p v-if="hint" class="empty-hint">{{ hint }}</p>

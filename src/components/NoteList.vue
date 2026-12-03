@@ -216,22 +216,22 @@ const empty = computed(() => {
     const scoped = ui.view !== 'all'
     return {
       title: `没有匹配「${ui.query.trim()}」的笔记`,
-      hint: scoped ? `当前只在「${viewTitle.value}」里搜索` : '换个词试试，多个词用空格隔开',
+      hint: scoped ? `当前只在「${viewTitle.value}」中搜索` : '',
       action: scoped ? '在全部笔记中搜索' : '清除搜索',
     }
   }
   if (ui.view === 'star') {
-    return { title: '没有星标笔记', hint: '给常用笔记加星标，下次就能在这里快速找到。', action: '' }
+    return { title: '没有星标笔记', hint: '标星后的笔记会显示在这里', action: '' }
   }
   if (ui.view === 'hidden') {
-    return { title: '没有从随手记隐藏的笔记', hint: '隐藏只影响随手记，全部笔记和搜索中仍可找到。', action: '' }
+    return { title: '没有已隐藏的笔记', hint: '', action: '' }
   }
   if (ui.view === 'group') {
-    return { title: `「${viewTitle.value}」里还没有笔记`, hint: '分组用来归类笔记，不改变正文。', action: '在此分组新建' }
+    return { title: `「${viewTitle.value}」里还没有笔记`, hint: '', action: '在此分组新建' }
   }
   return {
     title: '还没有笔记',
-    hint: ui.view === 'home' ? '随手记展示独立笔记，不含笔记本内容和已隐藏的笔记。' : '从一个想法开始，内容会自动保存。',
+    hint: '',
     action: '开始记录',
   }
 })
@@ -257,7 +257,7 @@ watch(
 </script>
 
 <template>
-  <div class="list-view" :class="{ 'empty-library-list': ui.view === 'all' && !notes.notes.length && !ui.query.trim() }">
+  <div class="list-view" :class="{ 'empty-library-list': (ui.view === 'home' || ui.view === 'all') && !notes.notes.length && !ui.query.trim() }">
     <!-- 窄屏显示抽屉入口，新建按钮始终可见。 -->
     <div class="list-header">
       <button class="drawer-btn" title="打开侧栏" aria-label="打开侧栏" @click="openDrawer()">
