@@ -1,7 +1,7 @@
 /* Shared timing for navigation, fields and overlays. Editor content stays still. */
 :root {
-  --motion-fast: 140ms;
-  --motion-normal: 200ms;
+  --motion-fast: 130ms;
+  --motion-normal: 190ms;
   --motion-ease: cubic-bezier(.2, .7, .2, 1);
 }
 button, .views li, .groups li, .kb-tree-row {
@@ -10,14 +10,15 @@ button, .views li, .groups li, .kb-tree-row {
 .dialog-input, .token-card input, .note-search, .kb-search {
   transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease, background-color var(--motion-fast) ease;
 }
-.kb-card { transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+.kb-card { transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease; }
+.note-item { transition: background-color var(--motion-fast) ease; }
 .section-toggle .app-icon, .kb-node-link .app-icon, .sort-chevron, .kb-mobile-overview summary .app-icon { transition: transform var(--motion-normal) var(--motion-ease); }
-.kb-node-menu, .group-menu-btn { transition: opacity var(--motion-fast) ease, background-color var(--motion-fast) ease; }
+.kb-node-menu, .group-menu-btn, .note-more { transition: opacity var(--motion-fast) ease, background-color var(--motion-fast) ease; }
 
 .dialog-enter-active, .dialog-leave-active, .veil-enter-active, .veil-leave-active { transition: opacity var(--motion-normal) ease; }
 .dialog-enter-active > .dialog, .dialog-leave-active > .dialog { transition: transform var(--motion-normal) var(--motion-ease); }
 .dialog-enter-from, .dialog-leave-to, .veil-enter-from, .veil-leave-to { opacity: 0; }
-.dialog-enter-from > .dialog, .dialog-leave-to > .dialog { transform: translateY(8px) scale(.99); }
+.dialog-enter-from > .dialog, .dialog-leave-to > .dialog { transform: translateY(6px); }
 .dialog-leave-active, .menu-leave-active, .veil-leave-active { pointer-events: none; }
 .dialog-leave-active, .dialog-leave-active > .dialog, .veil-leave-active { transition-duration: var(--motion-fast); }
 /* NativeDialog delays close until these fades finish on every browser. */
@@ -54,7 +55,7 @@ button, .views li, .groups li, .kb-tree-row {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
-@keyframes content-appear { from { opacity: .55; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes content-appear { from { opacity: .6; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 /* Pane transforms change the containing block of fixed editor menus. */
 @keyframes pane-forward { from { opacity: .65; } to { opacity: 1; } }
 @keyframes pane-back { from { opacity: .65; } to { opacity: 1; } }
