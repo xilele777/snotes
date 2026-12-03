@@ -60,6 +60,8 @@ test('Tab and Shift+Tab leave both command menus and button groups naturally', a
   await signIn(page)
   await page.getByRole('button', { name: '新建笔记', exact: true }).click()
   await expect(page.locator('.snotes-vditor [role=textbox]:visible')).toBeVisible()
+  // 等初始同步结束，避免刷新按钮在两次 Tab 之间从禁用变为可用。
+  await expect(page.getByRole('button', { name: '刷新笔记', exact: true })).toBeEnabled()
   for (const name of ['笔记排序：最近更新', '移至分组']) {
     const trigger = page.getByRole('button', { name, exact: true })
     for (const key of ['Tab', 'Shift+Tab']) {

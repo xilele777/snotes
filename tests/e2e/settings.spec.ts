@@ -25,7 +25,7 @@ for (const width of [1440, 320]) {
     await dialog.getByRole('radio', { name: '深色', exact: true }).click()
     await expect(html).toHaveAttribute('data-theme', 'dark')
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(lightBg)
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#27282f')
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#212226')
 
     await dialog.getByRole('radio', { name: '大', exact: true }).click()
     await dialog.getByRole('radio', { name: '宽', exact: true }).click()

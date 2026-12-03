@@ -167,7 +167,7 @@ for (const width of [1440, 390]) {
         await expect(root).toHaveClass(/(?:^|\s)vditor(?:\s|$)/)
         if (theme === 'dark') await expect(root).toHaveClass(/\bvditor--dark\b/)
         else await expect(root).not.toHaveClass(/\bvditor--dark\b/)
-        const expectedColor = theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(39, 40, 47)'
+        const expectedColor = theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(33, 34, 38)'
         await page.mouse.move(1, 899)
         await expect(toolbar).toHaveCSS('background-color', expectedColor)
         const host = page.locator('.editor-body')
