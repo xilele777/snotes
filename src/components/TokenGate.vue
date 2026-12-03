@@ -5,6 +5,7 @@ import AppIcon from './AppIcon.vue'
 import BrandWordmark from './BrandWordmark.vue'
 
 const input = ref('')
+const revealed = ref(false)
 const brandIconUrl = `${import.meta.env.BASE_URL}snotes.svg`
 
 function submit() {
@@ -21,7 +22,19 @@ function submit() {
       <p class="token-intro">随手记下，此刻的想法。</p>
       <p v-if="authNotice" class="token-error" role="alert">{{ authNotice }}</p>
       <label for="access-token" class="token-hint">访问令牌</label>
-      <input id="access-token" v-model="input" type="password" autocomplete="current-password" placeholder="请输入访问令牌" required pattern=".*\S.*" title="请输入访问令牌，不能只包含空格" autofocus />
+      <div class="token-input-wrap">
+        <input id="access-token" v-model="input" :type="revealed ? 'text' : 'password'" autocomplete="current-password" placeholder="请输入访问令牌" required pattern=".*\S.*" title="请输入访问令牌，不能只包含空格" autofocus />
+        <button
+          type="button"
+          class="token-toggle"
+          :aria-label="revealed ? '隐藏访问令牌' : '显示访问令牌'"
+          :title="revealed ? '隐藏访问令牌' : '显示访问令牌'"
+          :aria-pressed="revealed"
+          @click="revealed = !revealed"
+        >
+          <AppIcon :name="revealed ? 'eyeOff' : 'eye'" :size="16" />
+        </button>
+      </div>
       <button class="token-submit" type="submit">进入我的便签</button>
       <p class="token-footnote"><AppIcon name="lock" :size="12" />使用部署时设置的访问令牌</p>
       <details class="token-help">
